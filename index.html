@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>For RoZu ❤️</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            min-height: 100%;
+        }
+
+        body {
+            font-family: "Segoe UI", sans-serif;
+            background: #0d0810;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* ---------- BACKGROUND ---------- */
+
+        .background {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            z-index: -2;
+            background:
+                radial-gradient(circle at 20% 20%, rgba(255, 110, 160, 0.16), transparent 30%),
+                radial-gradient(circle at 80% 80%, rgba(180, 70, 255, 0.14), transparent 30%),
+                #0d0810;
+        }
+
+        .glow {
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.18;
+            animation: floatGlow 8s infinite alternate ease-in-out;
+        }
+
+        .glow.one {
+            background: #ff4f91;
+            top: -100px;
+            left: -100px;
+        }
+
+        .glow.two {
+            background: #9f55ff;
+            right: -120px;
+            bottom: -100px;
+            animation-delay: 2s;
+        }
+
+        @keyframes floatGlow {
+            from {
+                transform: translate(0, 0);
+            }
+            to {
+                transform: translate(60px, 40px);
+            }
+        }
+
+        /* ---------- HEARTS ---------- */
+
+        .heart {
+            position: fixed;
+            bottom: -30px;
+            font-size: 18px;
+            opacity: 0;
+            animation: rise 7s linear forwards;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes rise {
+            0% {
+                transform: translateY(0) scale(0.7);
+                opacity: 0;
+            }
+
+            15% {
+                opacity: 0.6;
+            }
+
+            100% {
+                transform: translateY(-110vh) scale(1.3) rotate(25deg);
+                opacity: 0;
+            }
+        }
+
+        /* ---------- MAIN ---------- */
+
+        .container {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 20px;
+        }
+
+        .screen {
+            width: 100%;
+            max-width: 720px;
+            text-align: center;
+            display: none;
+            animation: screenIn 0.7s ease;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes screenIn {
+            from {
+                opacity: 0;
+                transform: translateY(25px) scale(0.98);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* ---------- TEXT ---------- */
+
+        .small {
+            color: #ff9fbd;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-size: 12px;
+            margin-bottom: 18px;
+        }
+
+        h1 {
+            font-size: clamp(42px, 9vw, 82px);
+            line-height: 0.95;
+            margin-bottom: 25px;
+        }
+
+        h2 {
+            font-size: clamp(30px, 6vw, 52px);
+            margin-bottom: 20px;
+        }
+
+        p {
+            color: #d8cbd2;
+            font-size: 17px;
+            line-height: 1.7;
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+
+        .pink {
+            color: #ff719f;
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, #ff719f, #ffb7cd, #d48aff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* ---------- BUTTONS ---------- */
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            border: none;
+            padding: 14px 27px;
+            border-radius: 999px;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.25s;
+            font-weight: 600;
+        }
+
+        .primary {
+            background: linear-gradient(135deg, #ff5f91, #d94dff);
+            color: white;
+            box-shadow: 0 10px 35px rgba(255, 80, 145, 0.25);
+        }
+
+        .primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255, 80, 145, 0.4);
+        }
+
+        .secondary {
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: #eee;
+        }
+
+        .secondary:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        /* ---------- QUESTION CARD ---------- */
+
+        .question-card {
+            background: rgba(255,255,255,0.045);
+            border: 1px solid rgba(255,255,255,0.08);
+            padding: 40px 25px;
+            border-radius: 30px;
+            backdrop-filter: blur(15px);
+            margin-bottom: 25px;
+        }
+
+        .question-number {
+            color: #ff719f;
+            font-size: 13px;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+
+        /* ---------- BIRTHDAY ---------- */
+
+        .birthday {
+            font-size: clamp(50px, 12vw, 110px);
+            font-weight: 800;
+            line-height: 0.9;
+        }
+
+        .name {
+            font-size: clamp(42px, 10vw, 90px);
+            font-weight: 800;
+            margin-top: 12px;
+            background: linear-gradient(90deg, #ff719f, #ffbfd4, #d48aff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .cake {
+            font-size: 75px;
+            margin-bottom: 25px;
+            animation: cakeFloat 2s infinite ease-in-out;
+        }
+
+        @keyframes cakeFloat {
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+
+        /* ---------- LETTER ---------- */
+
+        .letter {
+            text-align: left;
+            background: rgba(255,255,255,0.045);
+            border: 1px solid rgba(255,255,255,0.08);
+            padding: 35px;
+            border-radius: 28px;
+            backdrop-filter: blur(15px);
+        }
+
+        .letter p {
+            max-width: none;
+            margin-bottom: 18px;
+        }
+
+        .signature {
+            color: #ff86ac;
+            text-align: right;
+            font-size: 20px;
+            margin-top: 25px;
+        }
+
+        /* ---------- PROGRESS ---------- */
+
+        .progress {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(350px, 70%);
+            height: 3px;
+            background: rgba(255,255,255,0.08);
+            border-radius: 10px;
+            overflow: hidden;
+            z-index: 10;
+        }
+
+        .progress-bar {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #ff5f91, #d94dff);
+            transition: 0.5s;
+        }
+
+        /* ---------- MOBILE ---------- */
+
+        @media(max-width: 600px) {
+
+            .question-card {
+                padding: 30px 18px;
+            }
+
+            .letter {
+                padding: 25px 20px;
+            }
+
+            p {
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="background">
+    <div class="glow one"></div>
+    <div class="glow two"></div>
+</div>
+
+<div class="progress">
+    <div class="progress-bar" id="progressBar"></div>
+</div>
+
+<div class="container">
+
+    <!-- SCREEN 1 -->
+
+    <section class="screen active" id="screen1">
+
+        <div class="small">A tiny surprise for someone special</div>
+
+        <h1>
+            Hey <span class="gradient-text">RoZu...</span>
+        </h1>
+
+        <p>
+            I made a little something for you.
+            It's nothing huge...
+            but I hope it makes you smile. ❤️
+        </p>
+
+        <button class="primary" onclick="nextScreen()">
+            Open it →
+        </button>
+
+    </section>
+
+
+    <!-- SCREEN 2 -->
+
+    <section class="screen" id="screen2">
+
+        <div class="question-card">
+
+            <div class="question-number">
+                IMPORTANT QUESTION
+            </div>
+
+            <h2>
+                Do you even<br>
+                <span class="pink">love me?</span> 👀
+            </h2>
+
+            <div class="buttons">
+
+                <button class="primary" onclick="nextScreen()">
+                    Obviously ❤️
+                </button>
+
+                <button class="secondary"
+                        id="noButton"
+                        onmouseover="moveNoButton()"
+                        onclick="moveNoButton()">
+                    No 😐
+                </button>
+
+            </div>
+
+        </div>
+
+        <p id="noMessage"></p>
+
+    </section>
+
+
+    <!-- SCREEN 3 -->
+
+    <section class="screen" id="screen3">
+
+        <div class="question-card">
+
+            <div class="question-number">
+                QUESTION 01
+            </div>
+
+            <h2>
+                Who proposed first? 👀
+            </h2>
+
+            <div class="buttons">
+
+                <button class="secondary" onclick="wrongAnswer(this)">
+                    Oitto 😎
+                </button>
+
+                <button class="primary" onclick="nextScreen()">
+                    RoZu ❤️
+                </button>
+
+            </div>
+
+            <p id="answerMessage"></p>
+
+        </div>
+
+    </section>
+
+
+    <!-- SCREEN 4 -->
+
+    <section class="screen" id="screen4">
+
+        <div class="question-card">
+
+            <div class="question-number">
+                QUESTION 02
+            </div>
+
+            <h2>
+                After 2+ years...
+            </h2>
+
+            <p>
+                Are you still stuck with this annoying guy
+                who somehow became your Oitto? 😭
+            </p>
+
+            <div class="buttons">
+
+                <button class="primary" onclick="nextScreen()">
+                    Unfortunately yes 😂
+                </button>
+
+                <button class="secondary" onclick="nextScreen()">
+                    Sadly... ❤️
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- SCREEN 5 -->
+
+    <section class="screen" id="screen5">
+
+        <div class="small">
+            Okay... jokes aside.
+        </div>
+
+        <h2>
+            There is something<br>
+            I actually want to say.
+        </h2>
+
+        <p>
+            Two years is a long time.
+            And even though we started online,
+            somehow you became one of the most special
+            people in my life.
+        </p>
+
+        <button class="primary" onclick="nextScreen()">
+            Continue ❤️
+        </button>
+
+    </section>
+
+
+    <!-- SCREEN 6 -->
+
+    <section class="screen" id="screen6">
+
+        <div class="small">
+            August 24, 2026 — just a demo date 😭
+        </div>
+
+        <div class="cake">
+            🎂
+        </div>
+
+        <div class="birthday">
+            HAPPY
+        </div>
+
+        <div class="name">
+            BIRTHDAY
+        </div>
+
+        <div class="name">
+            ROZANA ❤️
+        </div>
+
+        <p style="margin-top:30px;">
+            The girl who once proposed to Oitto...
+            and somehow stayed for 2+ years. 🥹
+        </p>
+
+        <button class="primary" onclick="nextScreen()">
+            There's one more thing...
+        </button>
+
+    </section>
+
+
+    <!-- SCREEN 7 -->
+
+    <section class="screen" id="screen7">
+
+        <div class="small">
+            From Oitto
+        </div>
+
+        <div class="letter">
+
+            <h2>
+                Dear RoZu ❤️
+            </h2>
+
+            <p>
+                I don't really know how to put everything
+                we've been through into a few words.
+            </p>
+
+            <p>
+                We met online, started talking,
+                and somehow that little conversation
+                turned into something that has lasted
+                for more than two years.
+            </p>
+
+            <p>
+                You've seen the annoying version of me,
+                the stupid version of me,
+                and probably every other version too. 😂
+            </p>
+
+            <p>
+                But through all of that,
+                you're still here.
+            </p>
+
+            <p>
+                And honestly...
+                I'm really glad you are.
+            </p>
+
+            <p>
+                Happy Birthday, RoZu.
+                I hope this year gives you a thousand reasons
+                to smile.
+            </p>
+
+            <div class="signature">
+                — Your Oitto ❤️
+            </div>
+
+        </div>
+
+        <br>
+
+        <button class="primary" onclick="finalScreen()">
+            One last thing ✨
+        </button>
+
+    </section>
+
+
+    <!-- SCREEN 8 -->
+
+    <section class="screen" id="screen8">
+
+        <div class="cake">
+            ❤️
+        </div>
+
+        <h1 class="gradient-text">
+            I LOVE YOU,
+            ROZU.
+        </h1>
+
+        <p>
+            Distance doesn't make someone less important.
+            Sometimes it just makes every little moment
+            mean a little more.
+        </p>
+
+        <p>
+            So yeah...
+            this little website is yours.
+        </p>
+
+        <p style="color:#ff8eae;">
+            Happy Birthday, my RoZu. ❤️
+        </p>
+
+    </section>
+
+</div>
+
+
+<script>
+
+    let currentScreen = 1;
+    const totalScreens = 8;
+
+    function showScreen(number) {
+
+        document.querySelectorAll(".screen").forEach(screen => {
+            screen.classList.remove("active");
+        });
+
+        const selected = document.getElementById("screen" + number);
+
+        if (selected) {
+            selected.classList.add("active");
+        }
+
+        currentScreen = number;
+
+        updateProgress();
+    }
+
+
+    function nextScreen() {
+
+        if (currentScreen < totalScreens) {
+            showScreen(currentScreen + 1);
+        }
+
+        createHearts(4);
+    }
+
+
+    function updateProgress() {
+
+        const percentage =
+            ((currentScreen - 1) / (totalScreens - 1)) * 100;
+
+        document.getElementById("progressBar").style.width =
+            percentage + "%";
+    }
+
+
+    /* ---------- RUNAWAY NO BUTTON ---------- */
+
+    let noCount = 0;
+
+    function moveNoButton() {
+
+        const button = document.getElementById("noButton");
+        const message = document.getElementById("noMessage");
+
+        noCount++;
+
+        const messages = [
+            "Are you sure? 👀",
+            "Think again... 😭",
+            "Wrong button, RoZu.",
+            "Nice try 😂",
+            "You can't escape this.",
+            "JUST SAY YES 😭❤️"
+        ];
+
+        message.innerText =
+            messages[Math.min(noCount - 1, messages.length - 1)];
+
+        const x =
+            Math.random() * 180 - 90;
+
+        const y =
+            Math.random() * 120 - 60;
+
+        button.style.transform =
+            `translate(${x}px, ${y}px)`;
+    }
+
+
+    /* ---------- WRONG ANSWER ---------- */
+
+    function wrongAnswer(button) {
+
+        const message =
+            document.getElementById("answerMessage");
+
+        message.innerText =
+            "Liar 😭 She literally proposed first.";
+
+        button.style.transform =
+            "translateX(8px)";
+
+        setTimeout(() => {
+            button.style.transform =
+                "translateX(-8px)";
+        }, 100);
+
+        setTimeout(() => {
+            button.style.transform =
+                "translateX(0)";
+        }, 200);
+    }
+
+
+    /* ---------- FLOATING HEARTS ---------- */
+
+    function createHeart() {
+
+        const heart =
+            document.createElement("div");
+
+        heart.className = "heart";
+
+        const hearts = [
+            "❤️",
+            "💗",
+            "💕",
+            "💖",
+            "✨"
+        ];
+
+        heart.innerText =
+            hearts[Math.floor(Math.random() * hearts.length)];
+
+        heart.style.left =
+            Math.random() * 100 + "vw";
+
+        heart.style.animationDuration =
+            (5 + Math.random() * 4) + "s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 9000);
+    }
+
+
+    function createHearts(amount = 5) {
+
+        for (let i = 0; i < amount; i++) {
+
+            setTimeout(() => {
+                createHeart();
+            }, i * 150);
+
+        }
+    }
+
+
+    /* ---------- FINAL SCREEN ---------- */
+
+    function finalScreen() {
+
+        showScreen(8);
+
+        createHearts(20);
+
+        setInterval(() => {
+            createHeart();
+        }, 700);
+    }
+
+
+    /* ---------- START ---------- */
+
+    updateProgress();
+
+    setInterval(() => {
+
+        if (Math.random() > 0.5) {
+            createHeart();
+        }
+
+    }, 1800);
+
+</script>
+
+</body>
+</html>
